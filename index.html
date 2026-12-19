@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE VAT Calculator 5%: Add or Remove VAT (Free)</title>
+<meta name="description" content="Free UAE VAT calculator. Add 5% VAT to a price or remove VAT from a VAT-inclusive total, with the VAT amount shown.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-vat-calculator/index.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-vat-calculator/index.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-vat-calculator/ar.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the VAT rate in the UAE?","acceptedAnswer":{"@type":"Answer","text":"The standard rate is 5%. Some supplies are zero-rated or exempt."}},{"@type":"Question","name":"How do I calculate VAT from a total price?","acceptedAnswer":{"@type":"Answer","text":"Divide the VAT-inclusive total by 1.05 to get the price before VAT. The difference is the VAT."}},{"@type":"Question","name":"Do I need to register for VAT?","acceptedAnswer":{"@type":"Answer","text":"Businesses must register if taxable supplies exceed AED 375,000 a year, and may register voluntarily above AED 187,500. Confirm with the Federal Tax Authority."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">UAE Tax & Fee Calculators</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE VAT Calculator (5%)</h1>
+<p class="lead">Add VAT to a price or work out the price before VAT from a VAT-inclusive total.</p>
+<form id="f" class="card" novalidate>
+  <label>What do you want to do?</label>
+  <label style="font-weight:400"><input type="radio" name="mode" value="add" checked style="width:auto"> Add VAT (price excluding VAT → total)</label>
+  <label style="font-weight:400"><input type="radio" name="mode" value="remove" style="width:auto"> Remove VAT (total including VAT → price)</label>
+  <label for="amount">Amount (AED)</label>
+  <input id="amount" name="amount" type="number" min="0" step="any" inputmode="decimal"  placeholder="e.g. 1000">
+  <label for="rate">VAT rate (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" value="5" placeholder="5">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> This is general information, not tax, legal or financial advice. Rates and fees change, so confirm with the Federal Tax Authority, the Dubai Land Department or a qualified adviser.</div>
+<h2>How UAE VAT works</h2>
+<ul>
+<li>The standard VAT rate in the UAE is <strong>5%</strong>, in place since 1 January 2018.</li>
+<li><strong>Add VAT:</strong> total = price × 1.05.</li>
+<li><strong>Remove VAT:</strong> price = total ÷ 1.05, and VAT = total − price.</li>
+<li>Some supplies are zero-rated (0%) or exempt, such as certain exports and some financial services. This calculator uses the rate you enter.</li>
+</ul>
+<h2>Example</h2>
+<p>A price of AED 1,000 plus 5% VAT is AED 50 VAT, so the total is <strong>AED 1,050</strong>. A total of AED 1,050 including VAT is AED 1,000 before VAT.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the VAT rate in the UAE?</summary><p>The standard rate is 5%. Some supplies are zero-rated or exempt.</p></details>
+<details><summary>How do I calculate VAT from a total price?</summary><p>Divide the VAT-inclusive total by 1.05 to get the price before VAT. The difference is the VAT.</p></details>
+<details><summary>Do I need to register for VAT?</summary><p>Businesses must register if taxable supplies exceed AED 375,000 a year, and may register voluntarily above AED 187,500. Confirm with the Federal Tax Authority.</p></details>
+<h2>More UAE calculators</h2>
+<ul>
+<li><a href="index.html">VAT calculator</a></li>
+<li><a href="property-fees.html">Dubai property buying costs calculator</a></li>
+<li><a href="corporate-tax-calculator.html">Corporate tax calculator</a></li>
+<li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© UAE Tax & Fee Calculators · <a href="privacy.html">Privacy</a> · Not advice.</div></footer>
+<script>
+(function(){
+var T={"err":"Please enter an amount and a VAT rate.","net":"Price excluding VAT","vat":"VAT","gross":"Total including VAT","cur":"AED","head":"Result"};
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+T.cur;}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var a=parseFloat(f.amount.value),r=parseFloat(f.rate.value);
+if(!(a>=0)||!(r>=0)||f.amount.value==="")return fail(T.err);
+var mode=f.mode.value,net,gross;
+if(mode==="add"){net=a;gross=a*(1+r/100);}else{gross=a;net=a/(1+r/100);}
+show('<div>'+T.gross+'</div><div class="big">'+money(gross)+'</div><table><tr><td>'+T.net+'</td><td>'+money(net)+'</td></tr><tr><td>'+T.vat+' ('+num(r)+'%)</td><td>'+money(gross-net)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

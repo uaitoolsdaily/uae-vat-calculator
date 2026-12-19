@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة تكاليف شراء عقار في دبي: رسوم دائرة الأراضي والوسيط (مجانية)</title>
+<meta name="description" content="حاسبة مجانية لتكاليف شراء عقار في دبي. قدّر رسوم التسجيل 4% وعمولة الوسيط ورسوم مكتب التسجيل والضريبة فوق سعر الشراء.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-vat-calculator/ar-property-fees.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-vat-calculator/ar-property-fees.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-vat-calculator/property-fees.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"من يدفع رسوم دائرة الأراضي، المشتري أم البائع؟","acceptedAnswer":{"@type":"Answer","text":"غالبًا يدفع المشتري رسم 4%، لكن يمكن التفاوض وتقسيمه في عقد البيع."}},{"@type":"Question","name":"هل عمولة الوسيط دائمًا 2%؟","acceptedAnswer":{"@type":"Answer","text":"لا. 2% مع الضريبة شائعة لكنها قابلة للتفاوض وقد تختلف."}},{"@type":"Question","name":"هل هناك رسوم للعقارات على الخارطة؟","acceptedAnswer":{"@type":"Answer","text":"للعقارات على الخارطة خطوات ورسوم تسجيل خاصة مثل تسجيل عقد أوقود. راجع المطور."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="ar.html">حاسبات الضرائب والرسوم في الإمارات</a><a class="lang" href="property-fees.html">English</a></div></header>
+<main class="wrap">
+<h1>حاسبة تكاليف شراء عقار في دبي</h1>
+<p class="lead">قدّر التكاليف الإضافية فوق سعر الشراء: رسوم دائرة الأراضي وعمولة الوسيط ورسوم مكتب التسجيل والضريبة.</p>
+<form id="f" class="card" novalidate>
+  <label for="price">سعر الشراء (درهم)</label>
+  <input id="price" name="price" type="number" min="0" step="any" inputmode="decimal"  placeholder="مثال: 1500000">
+  <label for="dld">رسوم دائرة الأراضي والأملاك (%)</label>
+  <input id="dld" name="dld" type="number" min="0" step="any" inputmode="decimal" value="4" placeholder="4">
+  <label for="agent">عمولة الوسيط (%) (0 إن لم يوجد)</label>
+  <input id="agent" name="agent" type="number" min="0" step="any" inputmode="decimal" value="2" placeholder="2">
+  <label for="trustee">رسوم مكتب التسجيل (درهم، قبل الضريبة). اتركها فارغة للتقدير</label>
+  <input id="trustee" name="trustee" type="number" min="0" step="any" inputmode="decimal"  placeholder="تلقائي">
+  <label for="other">رسوم تسجيل أخرى (درهم)</label>
+  <input id="other" name="other" type="number" min="0" step="any" inputmode="decimal" value="500" placeholder="500">
+  <button type="submit">احسب</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>تقدير فقط.</strong> هذه معلومات عامة وليست استشارة ضريبية أو قانونية أو مالية. تتغير النسب والرسوم، فتأكد من الهيئة الاتحادية للضرائب أو دائرة الأراضي والأملاك في دبي أو مستشار مختص.</div>
+<h2>ماذا تدفع عند شراء عقار في دبي</h2>
+<ul>
+<li><strong>رسوم دائرة الأراضي والأملاك:</strong> عادةً 4% من سعر الشراء ويدفعها المشتري غالبًا.</li>
+<li><strong>عمولة الوسيط:</strong> شائعة 2% مع الضريبة، وهي قابلة للتفاوض.</li>
+<li><strong>رسوم مكتب التسجيل:</strong> رسم ثابت مع الضريبة. يُذكر عادةً نحو 2,000 درهم للعقارات دون 500,000 درهم ونحو 4,000 درهم فوق ذلك.</li>
+<li><strong>رسوم أخرى:</strong> سند الملكية والمعرفة وغيرها. القيمة الافتراضية 500 درهم تقريبية.</li>
+<li>عند أخذ قرض عقاري توجد رسوم تسجيل الرهن والتقييم ولا تشملها هذه الحاسبة.</li>
+</ul>
+<p><strong>مهم:</strong> تختلف الرسوم حسب المعاملة وتتغير مع الوقت. اعتبر النتيجة تقديرًا للتخطيط وتأكد من دائرة الأراضي والأملاك ومكتب التسجيل.</p>
+<h2>مثال</h2>
+<p>عقار بسعر 1,500,000 درهم: رسوم الدائرة 4% = 60,000 درهم. الوسيط 2% = 30,000 درهم مع 1,500 درهم ضريبة. مكتب التسجيل 4,000 درهم مع 200 ضريبة. أخرى 500 درهم. إجمالي التكاليف الإضافية نحو <strong>96,200 درهم</strong>.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>من يدفع رسوم دائرة الأراضي، المشتري أم البائع؟</summary><p>غالبًا يدفع المشتري رسم 4%، لكن يمكن التفاوض وتقسيمه في عقد البيع.</p></details>
+<details><summary>هل عمولة الوسيط دائمًا 2%؟</summary><p>لا. 2% مع الضريبة شائعة لكنها قابلة للتفاوض وقد تختلف.</p></details>
+<details><summary>هل هناك رسوم للعقارات على الخارطة؟</summary><p>للعقارات على الخارطة خطوات ورسوم تسجيل خاصة مثل تسجيل عقد أوقود. راجع المطور.</p></details>
+<h2>حاسبات أخرى</h2>
+<ul>
+<li><a href="ar.html">حاسبة ضريبة القيمة المضافة</a></li>
+<li><a href="ar-property-fees.html">حاسبة تكاليف شراء عقار في دبي</a></li>
+<li><a href="ar-corporate-tax.html">حاسبة ضريبة الشركات</a></li>
+<li><a href="https://uaitoolsdaily.github.io/uae-gratuity/ar.html">حاسبة مكافأة نهاية الخدمة</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© حاسبات الضرائب والرسوم في الإمارات · <a href="privacy.html">الخصوصية</a> · ليست استشارة.</div></footer>
+<script>
+(function(){
+var T={"err":"يرجى إدخال سعر الشراء.","price":"سعر الشراء","dld":"رسوم دائرة الأراضي والأملاك","agent":"عمولة الوسيط","agentv":"ضريبة على عمولة الوسيط (5%)","trustee":"رسوم مكتب التسجيل","trusteev":"ضريبة على رسوم مكتب التسجيل (5%)","other":"رسوم تسجيل أخرى","extra":"إجمالي التكاليف الإضافية","total":"إجمالي المبلغ المطلوب (السعر + التكاليف)","pct":"التكاليف الإضافية كنسبة من السعر","cur":"درهم"};
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+T.cur;}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var p=parseFloat(f.price.value);
+if(!(p>0))return fail(T.err);
+var dldr=parseFloat(f.dld.value);if(isNaN(dldr))dldr=4;
+var agr=parseFloat(f.agent.value);if(isNaN(agr))agr=0;
+var tr=f.trustee.value===""?(p<500000?2000:4000):parseFloat(f.trustee.value)||0;
+var ot=parseFloat(f.other.value)||0;
+var dld=p*dldr/100,ag=p*agr/100,agv=ag*0.05,trv=tr*0.05,extra=dld+ag+agv+tr+trv+ot;
+show('<div>'+T.extra+'</div><div class="big">'+money(extra)+'</div><table>'+
+'<tr><td>'+T.dld+' ('+num(dldr)+'%)</td><td>'+money(dld)+'</td></tr>'+
+'<tr><td>'+T.agent+' ('+num(agr)+'%)</td><td>'+money(ag)+'</td></tr>'+
+'<tr><td>'+T.agentv+'</td><td>'+money(agv)+'</td></tr>'+
+'<tr><td>'+T.trustee+'</td><td>'+money(tr)+'</td></tr>'+
+'<tr><td>'+T.trusteev+'</td><td>'+money(trv)+'</td></tr>'+
+'<tr><td>'+T.other+'</td><td>'+money(ot)+'</td></tr>'+
+'<tr><td>'+T.pct+'</td><td>'+num(extra/p*100)+'%</td></tr>'+
+'<tr><td><strong>'+T.total+'</strong></td><td><strong>'+money(p+extra)+'</strong></td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

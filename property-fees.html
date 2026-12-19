@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dubai Property Buying Costs Calculator: DLD Fee, Trustee, Agent (Free)</title>
+<meta name="description" content="Free Dubai property buying costs calculator. Estimate the 4% DLD transfer fee, agent commission, trustee fee and VAT on top of the purchase price.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-vat-calculator/property-fees.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-vat-calculator/property-fees.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-vat-calculator/ar-property-fees.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who pays the DLD fee, the buyer or seller?","acceptedAnswer":{"@type":"Answer","text":"Usually the buyer pays the 4% transfer fee, but it can be negotiated and split in the sales agreement."}},{"@type":"Question","name":"Is the agent commission always 2%?","acceptedAnswer":{"@type":"Answer","text":"No. 2% plus VAT is common, but it is negotiable and may differ for off-plan or rentals."}},{"@type":"Question","name":"Are there fees for off-plan properties?","acceptedAnswer":{"@type":"Answer","text":"Off-plan purchases have their own registration steps and fees, such as Oqood registration. Check with the developer."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">UAE Tax & Fee Calculators</a><a class="lang" href="ar-property-fees.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Dubai Property Buying Costs Calculator</h1>
+<p class="lead">Estimate the extra costs on top of the purchase price: DLD transfer fee, agent commission, trustee office fee and VAT.</p>
+<form id="f" class="card" novalidate>
+  <label for="price">Purchase price (AED)</label>
+  <input id="price" name="price" type="number" min="0" step="any" inputmode="decimal"  placeholder="e.g. 1500000">
+  <label for="dld">DLD transfer fee (%)</label>
+  <input id="dld" name="dld" type="number" min="0" step="any" inputmode="decimal" value="4" placeholder="4">
+  <label for="agent">Agent commission (%) (0 if none)</label>
+  <input id="agent" name="agent" type="number" min="0" step="any" inputmode="decimal" value="2" placeholder="2">
+  <label for="trustee">Trustee office fee (AED, before VAT). Leave blank for an estimate</label>
+  <input id="trustee" name="trustee" type="number" min="0" step="any" inputmode="decimal"  placeholder="auto">
+  <label for="other">Other registration fees (AED)</label>
+  <input id="other" name="other" type="number" min="0" step="any" inputmode="decimal" value="500" placeholder="500">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> This is general information, not tax, legal or financial advice. Rates and fees change, so confirm with the Federal Tax Authority, the Dubai Land Department or a qualified adviser.</div>
+<h2>What you pay when buying property in Dubai</h2>
+<ul>
+<li><strong>DLD transfer fee:</strong> normally 4% of the purchase price, usually paid by the buyer.</li>
+<li><strong>Agent commission:</strong> commonly 2% plus VAT, but it is negotiable.</li>
+<li><strong>Trustee office fee:</strong> a fixed fee plus VAT charged by the registration trustee. Commonly cited as about AED 2,000 for properties under AED 500,000 and AED 4,000 above that.</li>
+<li><strong>Other fees:</strong> title deed, knowledge fee and similar charges. The default of AED 500 is a rough placeholder.</li>
+<li>If you take a mortgage, there are also mortgage registration and valuation fees that this calculator does not include.</li>
+</ul>
+<p><strong>Important:</strong> these fees vary by transaction and change over time. Treat the result as a planning estimate and check the Dubai Land Department and your trustee office.</p>
+<h2>Example</h2>
+<p>For a AED 1,500,000 property: DLD fee 4% = AED 60,000. Agent 2% = AED 30,000 plus AED 1,500 VAT. Trustee AED 4,000 plus AED 200 VAT. Other AED 500. Total extra costs ≈ <strong>AED 96,200</strong>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Who pays the DLD fee, the buyer or seller?</summary><p>Usually the buyer pays the 4% transfer fee, but it can be negotiated and split in the sales agreement.</p></details>
+<details><summary>Is the agent commission always 2%?</summary><p>No. 2% plus VAT is common, but it is negotiable and may differ for off-plan or rentals.</p></details>
+<details><summary>Are there fees for off-plan properties?</summary><p>Off-plan purchases have their own registration steps and fees, such as Oqood registration. Check with the developer.</p></details>
+<h2>More UAE calculators</h2>
+<ul>
+<li><a href="index.html">VAT calculator</a></li>
+<li><a href="property-fees.html">Dubai property buying costs calculator</a></li>
+<li><a href="corporate-tax-calculator.html">Corporate tax calculator</a></li>
+<li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© UAE Tax & Fee Calculators · <a href="privacy.html">Privacy</a> · Not advice.</div></footer>
+<script>
+(function(){
+var T={"err":"Please enter the purchase price.","price":"Purchase price","dld":"DLD transfer fee","agent":"Agent commission","agentv":"VAT on agent commission (5%)","trustee":"Trustee office fee","trusteev":"VAT on trustee fee (5%)","other":"Other registration fees","extra":"Total extra costs","total":"Total cash needed (price + costs)","pct":"Extra costs as % of price","cur":"AED"};
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+T.cur;}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var p=parseFloat(f.price.value);
+if(!(p>0))return fail(T.err);
+var dldr=parseFloat(f.dld.value);if(isNaN(dldr))dldr=4;
+var agr=parseFloat(f.agent.value);if(isNaN(agr))agr=0;
+var tr=f.trustee.value===""?(p<500000?2000:4000):parseFloat(f.trustee.value)||0;
+var ot=parseFloat(f.other.value)||0;
+var dld=p*dldr/100,ag=p*agr/100,agv=ag*0.05,trv=tr*0.05,extra=dld+ag+agv+tr+trv+ot;
+show('<div>'+T.extra+'</div><div class="big">'+money(extra)+'</div><table>'+
+'<tr><td>'+T.dld+' ('+num(dldr)+'%)</td><td>'+money(dld)+'</td></tr>'+
+'<tr><td>'+T.agent+' ('+num(agr)+'%)</td><td>'+money(ag)+'</td></tr>'+
+'<tr><td>'+T.agentv+'</td><td>'+money(agv)+'</td></tr>'+
+'<tr><td>'+T.trustee+'</td><td>'+money(tr)+'</td></tr>'+
+'<tr><td>'+T.trusteev+'</td><td>'+money(trv)+'</td></tr>'+
+'<tr><td>'+T.other+'</td><td>'+money(ot)+'</td></tr>'+
+'<tr><td>'+T.pct+'</td><td>'+num(extra/p*100)+'%</td></tr>'+
+'<tr><td><strong>'+T.total+'</strong></td><td><strong>'+money(p+extra)+'</strong></td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

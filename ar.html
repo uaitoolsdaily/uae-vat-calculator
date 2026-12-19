@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة ضريبة القيمة المضافة في الإمارات 5%: إضافة أو خصم (مجانية)</title>
+<meta name="description" content="حاسبة مجانية لضريبة القيمة المضافة في الإمارات. أضف 5% إلى السعر أو استخرج السعر قبل الضريبة من الإجمالي شاملًا الضريبة.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-vat-calculator/ar.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-vat-calculator/ar.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-vat-calculator/index.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ما نسبة ضريبة القيمة المضافة في الإمارات؟","acceptedAnswer":{"@type":"Answer","text":"النسبة القياسية 5%، وبعض التوريدات خاضعة لنسبة صفر أو معفاة."}},{"@type":"Question","name":"كيف أحسب الضريبة من السعر الإجمالي؟","acceptedAnswer":{"@type":"Answer","text":"اقسم الإجمالي شاملًا الضريبة على 1.05 لتحصل على السعر قبل الضريبة، والفرق هو الضريبة."}},{"@type":"Question","name":"هل يجب أن أسجل في ضريبة القيمة المضافة؟","acceptedAnswer":{"@type":"Answer","text":"يجب على المنشآت التسجيل إذا تجاوزت توريداتها الخاضعة للضريبة 375,000 درهم سنويًا، ويجوز التسجيل الاختياري فوق 187,500 درهم. تأكد من الهيئة الاتحادية للضرائب."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="ar.html">حاسبات الضرائب والرسوم في الإمارات</a><a class="lang" href="index.html">English</a></div></header>
+<main class="wrap">
+<h1>حاسبة ضريبة القيمة المضافة في الإمارات (5%)</h1>
+<p class="lead">أضف الضريبة إلى السعر أو استخرج السعر قبل الضريبة من الإجمالي.</p>
+<form id="f" class="card" novalidate>
+  <label>ماذا تريد أن تفعل؟</label>
+  <label style="font-weight:400"><input type="radio" name="mode" value="add" checked style="width:auto"> إضافة الضريبة (السعر دون ضريبة ← الإجمالي)</label>
+  <label style="font-weight:400"><input type="radio" name="mode" value="remove" style="width:auto"> خصم الضريبة (الإجمالي شاملًا الضريبة ← السعر)</label>
+  <label for="amount">المبلغ (درهم)</label>
+  <input id="amount" name="amount" type="number" min="0" step="any" inputmode="decimal"  placeholder="مثال: 1000">
+  <label for="rate">نسبة الضريبة (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" value="5" placeholder="5">
+  <button type="submit">احسب</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>تقدير فقط.</strong> هذه معلومات عامة وليست استشارة ضريبية أو قانونية أو مالية. تتغير النسب والرسوم، فتأكد من الهيئة الاتحادية للضرائب أو دائرة الأراضي والأملاك في دبي أو مستشار مختص.</div>
+<h2>كيف تعمل ضريبة القيمة المضافة في الإمارات</h2>
+<ul>
+<li>النسبة القياسية في الإمارات <strong>5%</strong> منذ 1 يناير 2018.</li>
+<li><strong>إضافة الضريبة:</strong> الإجمالي = السعر × 1.05.</li>
+<li><strong>خصم الضريبة:</strong> السعر = الإجمالي ÷ 1.05، والضريبة = الإجمالي − السعر.</li>
+<li>بعض التوريدات خاضعة لنسبة صفر أو معفاة مثل بعض الصادرات وبعض الخدمات المالية. تستخدم الحاسبة النسبة التي تدخلها.</li>
+</ul>
+<h2>مثال</h2>
+<p>سعر 1,000 درهم مع ضريبة 5% يساوي 50 درهم ضريبة، فيكون الإجمالي <strong>1,050 درهم</strong>. وإجمالي 1,050 درهم شاملًا الضريبة يعني 1,000 درهم قبل الضريبة.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>ما نسبة ضريبة القيمة المضافة في الإمارات؟</summary><p>النسبة القياسية 5%، وبعض التوريدات خاضعة لنسبة صفر أو معفاة.</p></details>
+<details><summary>كيف أحسب الضريبة من السعر الإجمالي؟</summary><p>اقسم الإجمالي شاملًا الضريبة على 1.05 لتحصل على السعر قبل الضريبة، والفرق هو الضريبة.</p></details>
+<details><summary>هل يجب أن أسجل في ضريبة القيمة المضافة؟</summary><p>يجب على المنشآت التسجيل إذا تجاوزت توريداتها الخاضعة للضريبة 375,000 درهم سنويًا، ويجوز التسجيل الاختياري فوق 187,500 درهم. تأكد من الهيئة الاتحادية للضرائب.</p></details>
+<h2>حاسبات أخرى</h2>
+<ul>
+<li><a href="ar.html">حاسبة ضريبة القيمة المضافة</a></li>
+<li><a href="ar-property-fees.html">حاسبة تكاليف شراء عقار في دبي</a></li>
+<li><a href="ar-corporate-tax.html">حاسبة ضريبة الشركات</a></li>
+<li><a href="https://uaitoolsdaily.github.io/uae-gratuity/ar.html">حاسبة مكافأة نهاية الخدمة</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© حاسبات الضرائب والرسوم في الإمارات · <a href="privacy.html">الخصوصية</a> · ليست استشارة.</div></footer>
+<script>
+(function(){
+var T={"err":"يرجى إدخال المبلغ ونسبة الضريبة.","net":"السعر دون الضريبة","vat":"الضريبة","gross":"الإجمالي شاملًا الضريبة","cur":"درهم","head":"النتيجة"};
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+T.cur;}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var a=parseFloat(f.amount.value),r=parseFloat(f.rate.value);
+if(!(a>=0)||!(r>=0)||f.amount.value==="")return fail(T.err);
+var mode=f.mode.value,net,gross;
+if(mode==="add"){net=a;gross=a*(1+r/100);}else{gross=a;net=a/(1+r/100);}
+show('<div>'+T.gross+'</div><div class="big">'+money(gross)+'</div><table><tr><td>'+T.net+'</td><td>'+money(net)+'</td></tr><tr><td>'+T.vat+' ('+num(r)+'%)</td><td>'+money(gross-net)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

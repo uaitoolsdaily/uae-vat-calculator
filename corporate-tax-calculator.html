@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Corporate Tax Calculator 9% (Free)</title>
+<meta name="description" content="Free UAE corporate tax calculator. Enter taxable income to see the tax at 0% up to AED 375,000 and 9% above.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-vat-calculator/corporate-tax-calculator.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-vat-calculator/corporate-tax-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-vat-calculator/ar-corporate-tax.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the corporate tax rate in the UAE?","acceptedAnswer":{"@type":"Answer","text":"0% on taxable income up to AED 375,000 and 9% above that, for most businesses."}},{"@type":"Question","name":"Is corporate tax charged on revenue or profit?","acceptedAnswer":{"@type":"Answer","text":"On taxable income, which is based on accounting profit with adjustments. It is not charged on revenue."}},{"@type":"Question","name":"Do free zone companies pay corporate tax?","acceptedAnswer":{"@type":"Answer","text":"Qualifying Free Zone Persons can be taxed at 0% on qualifying income, but other income may be taxed at 9%. Get advice for your case."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">UAE Tax & Fee Calculators</a><a class="lang" href="ar-corporate-tax.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Corporate Tax Calculator</h1>
+<p class="lead">Work out UAE corporate tax on your taxable income: 0% up to AED 375,000 and 9% on the rest.</p>
+<form id="f" class="card" novalidate>
+  <label for="income">Taxable income for the year (AED)</label>
+  <input id="income" name="income" type="number" min="0" step="any" inputmode="decimal"  placeholder="e.g. 1000000">
+  <label for="threshold">0% band up to (AED)</label>
+  <input id="threshold" name="threshold" type="number" min="0" step="any" inputmode="decimal" value="375000" placeholder="375000">
+  <label for="rate">Rate above the band (%)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" value="9" placeholder="9">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> This is general information, not tax, legal or financial advice. Rates and fees change, so confirm with the Federal Tax Authority, the Dubai Land Department or a qualified adviser.</div>
+<h2>How UAE corporate tax works</h2>
+<ul>
+<li>Corporate tax applies to financial years starting on or after 1 June 2023.</li>
+<li><strong>0%</strong> on taxable income up to AED 375,000.</li>
+<li><strong>9%</strong> on taxable income above AED 375,000.</li>
+<li>Taxable income is accounting profit after the adjustments set by the law, not simply revenue.</li>
+<li>Special rules apply to Qualifying Free Zone Persons, small business relief, large multinationals and certain sectors. This calculator does not cover them.</li>
+</ul>
+<h2>Example</h2>
+<p>Taxable income of AED 1,000,000: the first AED 375,000 is taxed at 0%. The remaining AED 625,000 is taxed at 9% = <strong>AED 56,250</strong>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the corporate tax rate in the UAE?</summary><p>0% on taxable income up to AED 375,000 and 9% above that, for most businesses.</p></details>
+<details><summary>Is corporate tax charged on revenue or profit?</summary><p>On taxable income, which is based on accounting profit with adjustments. It is not charged on revenue.</p></details>
+<details><summary>Do free zone companies pay corporate tax?</summary><p>Qualifying Free Zone Persons can be taxed at 0% on qualifying income, but other income may be taxed at 9%. Get advice for your case.</p></details>
+<h2>More UAE calculators</h2>
+<ul>
+<li><a href="index.html">VAT calculator</a></li>
+<li><a href="property-fees.html">Dubai property buying costs calculator</a></li>
+<li><a href="corporate-tax-calculator.html">Corporate tax calculator</a></li>
+<li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© UAE Tax & Fee Calculators · <a href="privacy.html">Privacy</a> · Not advice.</div></footer>
+<script>
+(function(){
+var T={"err":"Please enter your taxable income.","tax":"Estimated corporate tax","inc":"Taxable income","free":"Income taxed at 0%","taxed":"Income taxed at the main rate","eff":"Effective tax rate","cur":"AED"};
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" "+T.cur;}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var i=parseFloat(f.income.value),t=parseFloat(f.threshold.value),r=parseFloat(f.rate.value);
+if(!(i>=0)||f.income.value==="")return fail(T.err);
+if(isNaN(t))t=375000;if(isNaN(r))r=9;
+var taxed=Math.max(i-t,0),tax=taxed*r/100;
+show('<div>'+T.tax+'</div><div class="big">'+money(tax)+'</div><table><tr><td>'+T.inc+'</td><td>'+money(i)+'</td></tr><tr><td>'+T.free+'</td><td>'+money(Math.min(i,t))+'</td></tr><tr><td>'+T.taxed+' ('+num(r)+'%)</td><td>'+money(taxed)+'</td></tr><tr><td>'+T.eff+'</td><td>'+(i>0?num(tax/i*100):"0")+'%</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
